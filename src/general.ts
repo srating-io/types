@@ -83,9 +83,11 @@ export type Conferences = {[conference_id: string]: Conference};
 export interface Team {
   team_id: string;
   char6: string;
-  code: string;
+  /** curated abbreviation the gui prints verbatim (PUR, NU), null when there is none */
+  code: string | null;
   name: string;
-  alt_name: string;
+  /** short display name (Purdue, Arizona St.); replaces alt_name */
+  name_short: string | null;
   slug: string;
   primary_color: string;
   secondary_color: string;

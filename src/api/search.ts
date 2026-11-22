@@ -24,9 +24,9 @@ export type searchArguments = {
 export interface SearchTeamResult {
   team_id: string;
   char6: string;
-  code: string;
+  code: string | null;
   name: string;
-  alt_name: string | null;
+  name_short: string | null;
   slug: string | null;
   primary_color: string | null;
 }
