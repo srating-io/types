@@ -321,7 +321,8 @@ export type PlayerTeamSeasons = {[player_team_season_id: string]: PlayerTeamSeas
 
 /**
  * One spell of a player on a pre-game injury report. A status change starts a new row, and `current`
- * marks the live report.
+ * marks the live report. `game_id` is the game the report filed it for, null for a source that does
+ * not say.
  */
 export interface PlayerInjury {
   player_injury_id: string;
@@ -330,6 +331,7 @@ export interface PlayerInjury {
   season: number;
   team_id: string;
   player_id: string;
+  game_id: string | null;
   status: string;
   detail: string | null;
   return_date: string | null;
