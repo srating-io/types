@@ -51,6 +51,7 @@ export interface FantasyGroupInvite {
   email: string;
   code?: string; // stripped
   joined: number;
+  declined: number;
   expires: string;
   date_of_entry: string;
   guid: string;
