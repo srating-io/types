@@ -107,6 +107,7 @@ export interface TeamSeasonConference {
   season: number;
   conference_id: string;
   division_id: string;
+  location_id: string | null;
   name: string;
   code: string;
   guid: string;
@@ -178,6 +179,7 @@ export interface Game {
   game_type_terminology_id: string | null;
   away_team_id: string;
   home_team_id: string;
+  location_id: string | null;
   network: string;
   away_score: number | null;
   home_score: number | null;
@@ -199,6 +201,26 @@ export interface Game {
 }
 
 export type Games = {[game_id: string]: Game};
+
+/** A venue. code is the ESPN venue id, the key a scraped game is matched to it by. */
+export interface Location {
+  location_id: string;
+  code: string | null;
+  name: string | null;
+  description: string | null;
+  line_one: string | null;
+  line_two: string | null;
+  city: string | null;
+  state: string | null;
+  postal_code: string | null;
+  country_code: string | null;
+  lat: number;
+  long: number;
+  inactive: number;
+  deleted: number;
+}
+
+export type Locations = {[location_id: string]: Location};
 
 export interface Coach {
   coach_id: string;
