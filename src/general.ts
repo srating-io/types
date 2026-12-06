@@ -202,7 +202,7 @@ export interface Game {
 
 export type Games = {[game_id: string]: Game};
 
-/** A venue. code is the ESPN venue id, the key a scraped game is matched to it by. */
+/** A venue. code is our own short code; the ESPN and NCAA venue ids are hidden columns. */
 export interface Location {
   location_id: string;
   code: string | null;
@@ -216,6 +216,8 @@ export interface Location {
   country_code: string | null;
   lat: number;
   long: number;
+  capacity: number | null;
+  year_built: number | null;
   inactive: number;
   deleted: number;
 }
