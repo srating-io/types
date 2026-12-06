@@ -224,6 +224,17 @@ export interface Location {
 
 export type Locations = {[location_id: string]: Location};
 
+/** Google Maps loads made by the gui, one row per sku per Pacific date. */
+export interface MapUsage {
+  map_usage_id: string;
+  sku: string;
+  date: string;
+  count: number;
+  deleted: number;
+}
+
+export type MapUsages = {[map_usage_id: string]: MapUsage};
+
 export interface Coach {
   coach_id: string;
   first_name: string;

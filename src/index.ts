@@ -23,6 +23,7 @@ export * as Favorite from './api/favorite.ts';
 export * as Game from './api/game.ts';
 export * as LeaguePlayerStatisticRanking from './api/league_player_statistic_ranking.ts';
 export * as LeagueStatisticRanking from './api/league_statistic_ranking.ts';
+export * as MapUsage from './api/map_usage.ts';
 export * as Notification from './api/notification.ts';
 export * as Player from './api/player.ts';
 export * as PlayerBoxscore from './api/player_boxscore.ts';
