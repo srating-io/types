@@ -14,8 +14,10 @@
 
 import {
   Game,
+  Locations,
   Odds,
   Team,
+  Teams,
   Prediction,
 } from '../general.ts';
 
@@ -68,3 +70,45 @@ export type getScoresResults = {
     }
   }
 }
+
+/**
+ * One trip into a game's venue: from the previous game's venue when the games were close together,
+ * otherwise from home. `is_return` is the inferred trip home in between, which has no game.
+ */
+export type TravelLeg = {
+  game_id: string;
+  start_date: string;
+  /** Days before the game getTravel was asked about; 0 is that game. */
+  days_before: number;
+  opponent_team_id: string | null;
+  at_home: boolean;
+  location_id: string | null;
+  from_location_id: string | null;
+  /** Straight-line miles, null when either venue is unknown. */
+  miles: number | null;
+  is_current: boolean;
+  is_return: boolean;
+};
+
+/** One team's season of trips up to and including a game. */
+export type TeamTravel = {
+  team_id: string;
+  home_location_id: string | null;
+  /** Days since the team last played, null before its first game. */
+  rest_days: number | null;
+  /** Oldest first, the game itself last. */
+  legs: TravelLeg[];
+};
+
+export type getTravelArguments = {
+  game_id: string;
+};
+
+export type getTravelResults = { error: string } | {
+  /** Away team first, then home. */
+  travels: TeamTravel[];
+  /** Only the venues the trips touch. */
+  locations: Locations;
+  /** Both teams and every opponent on the trips. */
+  teams: Teams;
+};
