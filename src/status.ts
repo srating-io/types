@@ -60,7 +60,7 @@ export type StatusRollups = {[status_rollup_id: number]: StatusRollup};
  * consecutive-failure threshold, then edited by hand to say what is going on.
  */
 export interface StatusIncident {
-  status_incident_id: number;
+  status_incident_id: string;
   service: string | null;
   state: string;
   title: string | null;
@@ -71,7 +71,7 @@ export interface StatusIncident {
   deleted: number;
 }
 
-export type StatusIncidents = {[status_incident_id: number]: StatusIncident};
+export type StatusIncidents = {[status_incident_id: string]: StatusIncident};
 
 export type ServiceState = 'operational' | 'degraded' | 'down' | 'maintenance';
 
