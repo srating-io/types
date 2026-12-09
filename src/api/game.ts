@@ -78,7 +78,10 @@ export type getScoresResults = {
 export type TravelLeg = {
   game_id: string;
   start_date: string;
-  /** Days before the game getTravel was asked about; 0 is that game. */
+  /**
+   * Days before the game game.getTravel was asked about, 0 being that game. From team.getTravel,
+   * days before its reference_date, so upcoming legs are negative.
+   */
   days_before: number;
   opponent_team_id: string | null;
   at_home: boolean;
