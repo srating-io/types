@@ -89,6 +89,7 @@ export type ScoutMetrics = {[metric: string]: number | null};
 
 export type ScoutPlayer = {
   player_id: string;
+  slug: string | null;
   first_name: string | null;
   last_name: string | null;
   position: string | null;
@@ -111,6 +112,7 @@ export type ScoutPlayer = {
 
 export type ScoutGame = {
   game_id: string;
+  slug: string | null;
   start_date: string;
   opponent_team_id: string | null;
   site: 'home' | 'away' | 'neutral';
