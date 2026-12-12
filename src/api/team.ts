@@ -87,55 +87,81 @@ export type getScoutingReportArguments = {
  */
 export type ScoutMetrics = {[metric: string]: number | null};
 
-export type ScoutPlayer = {
-  player_id: string;
-  slug: string | null;
-  first_name: string | null;
-  last_name: string | null;
-  position: string | null;
-  height: string | null;
-  class_year: string | null;
-  number: string | null;
-  games: number | null;
-  minutes_per_game: number | null;
-  points_per_game: number | null;
-  usage_percentage: number | null;
-  true_shooting_percentage: number | null;
-  effective_field_goal_percentage: number | null;
-  three_point_field_goal_attempts_per_game: number | null;
-  three_point_field_goal_percentage: number | null;
-  offensive_rebound_percentage: number | null;
-  defensive_rebound_percentage: number | null;
-  assist_percentage: number | null;
-  turnover_percentage: number | null;
-};
-
 export type ScoutGame = {
   game_id: string;
   slug: string | null;
   start_date: string;
   opponent_team_id: string | null;
+  /** The opponent's current rank, not its rank on the day. */
+  opponent_rank: number | null;
   site: 'home' | 'away' | 'neutral';
   points: number | null;
   opponent_points: number | null;
 };
 
+/**
+ * A stat line that splits a team's wins from its losses, read from its game box scores:
+ * wins-losses when the metric is at or past the threshold, other_wins-other_losses otherwise.
+ * `below` flips it for metrics where less is the winning side, such as turnovers.
+ */
+export type ScoutKey = {
+  metric: string;
+  threshold: number;
+  below: boolean;
+  wins: number;
+  losses: number;
+  other_wins: number;
+  other_losses: number;
+};
+
+/** A team's games against opponents ranked near the other team, beside its whole season. */
+export type ScoutSimilar = {
+  rank_from: number;
+  rank_to: number;
+  wins: number;
+  losses: number;
+  /** Per-game averages over these games: four factors, possessions and points per possession. */
+  factors: ScoutMetrics;
+  /** The same averages over every final game. */
+  season: ScoutMetrics;
+  games: ScoutGame[];
+};
+
+export type ScoutRotationPlayer = {
+  player_id: string;
+  slug: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  games: number;
+  /** Per game played this season. */
+  mpg: number;
+  ppg: number;
+  /** Over the team's last three games, a game missed counting as zero. */
+  mpg_last3: number;
+  ppg_last3: number;
+  played_last: boolean;
+};
+
+export type ScoutRotation = {
+  games: number;
+  last_game_date: string | null;
+  /** Players averaging 10 or more minutes, this season and over the last three games. */
+  depth_season: number;
+  depth_last3: number;
+  /** Players at 5 or more minutes either way, most minutes first, up to twelve. */
+  players: ScoutRotationPlayer[];
+};
+
 export type TeamScout = {
   team_id: string;
   rank: number | null;
-  elo_rank: number | null;
-  net_rank: number | null;
-  kenpom_rank: number | null;
-  ap_rank: number | null;
+  /** Ranked across the league; the edges between the two teams are read from these. */
   metrics: ScoutMetrics;
-  /** Years of college experience, weighted by minutes: freshmen 0 through seniors 3, grads 4. */
-  experience: number | null;
-  /** Share of this season's minutes played by players who were on the team last season, 0 to 1. */
-  continuity: number | null;
-  /** Up to ten, by minutes played. */
-  players: ScoutPlayer[];
-  /** The last ten final games, newest first. */
-  recent: ScoutGame[];
+  /** Up to three, strongest first; empty until there are enough wins and losses to split. */
+  keys: ScoutKey[];
+  /** Against opponents ranked near the other team in the report; null with too few such games. */
+  similar: ScoutSimilar | null;
+  rotation: ScoutRotation;
 };
 
 export type getScoutingReportResults = { error: string } | {
@@ -144,6 +170,6 @@ export type getScoutingReportResults = { error: string } | {
   league: ScoutMetrics;
   /** How many teams were ranked, so a rank can be read against it. */
   number_of_teams: number;
-  /** The scouted teams and every opponent in their recent games. */
+  /** The scouted teams and every opponent they have played. */
   teams: Teams;
 };
