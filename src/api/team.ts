@@ -140,6 +140,9 @@ export type ScoutRotationPlayer = {
   mpg_last3: number;
   ppg_last3: number;
   played_last: boolean;
+  /** The player's current rank this season, out of rank_max, as every player table shows it. */
+  rank: number | null;
+  rank_max: number | null;
 };
 
 export type ScoutRotation = {
