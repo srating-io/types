@@ -176,3 +176,35 @@ export type getScoutingReportResults = { error: string } | {
   /** The scouted teams and every opponent they have played. */
   teams: Teams;
 };
+
+/**
+ * sRating quadrants: the NCAA's quadrant cutoffs by site, applied to srating.io's own rank of the
+ * opponent rather than the NET. 1 is the hardest; null when the opponent is unranked (not D1).
+ */
+export type Quad = 1 | 2 | 3 | 4;
+
+export type QuadRecord = {[quad in Quad]: { wins: number; losses: number }};
+
+export type ResumeGame = {
+  opponent_team_id: string | null;
+  site: 'home' | 'away' | 'neutral';
+  /** The opponent's current sRating rank, not its rank on the day. */
+  opponent_rank: number | null;
+  quad: Quad | null;
+};
+
+export type getResumeArguments = {
+  organization_id: string;
+  division_id: string;
+  team_id: string;
+  season: number;
+}
+
+export type getResumeResults = { error: string } | {
+  /** Every game this season, scheduled ones included. */
+  games: {[game_id: string]: ResumeGame};
+  /** Final games only. */
+  record: QuadRecord;
+  rank: number | null;
+  number_of_teams: number;
+};
