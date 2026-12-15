@@ -182,6 +182,10 @@ export interface FantasyEntryPlayer {
   fantasy_group_id: string;
   fantasy_entry_id: string;
   player_team_season_id: string;
+  /** null for a drafted player, who counts from the league's start_date */
+  acquired_datetime: string | null;
+  /** null while still rostered; a game counts for this row only if it tips off before this */
+  released_datetime: string | null;
   date_of_entry: string;
   guid: string;
   deleted: number;
