@@ -29,6 +29,9 @@ import {
   FantasyBracketSlots,
   FantasyEntryPlayers,
   FantasyEntryPlayerStatisticRanking,
+  FantasyRankings,
+  FantasyDraftOrders,
+  FantasyGroupUser,
 } from '../fantasy.ts';
 
 export type createEntryArguments = {
@@ -63,5 +66,17 @@ export type loadResults = { error: string } | {
   fantasy_entry_player_statistic_rankings: {
     [fantasy_entry_player_statistic_ranking_id: string]: FantasyEntryPlayerStatisticRanking & (Basketball.PlayerStatisticRanking | Football.PlayerStatisticRanking);
   };
+  /** every game the roster played in the league window, released rows included */
+  player_boxscores: Basketball.PlayerBoxscores | Football.PlayerBoxscores;
   teams: Teams;
+  /** the whole group's current standings */
+  fantasy_rankings: FantasyRankings;
+  /** this entry's standings row for every date_of_rank */
+  fantasy_ranking_history: FantasyRankings;
+  /** the group's entries, cut down to id, group and name */
+  fantasy_entrys: FantasyEntrys;
+  fantasy_draft_orders: FantasyDraftOrders;
+  /** only the owner's display name */
+  fantasy_group_user: Partial<FantasyGroupUser>;
+  league_player_ratings: { [fantasy_entry_player_id: string]: number };
 }
