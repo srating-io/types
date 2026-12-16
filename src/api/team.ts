@@ -208,3 +208,58 @@ export type getResumeResults = { error: string } | {
   rank: number | null;
   number_of_teams: number;
 };
+
+/** A game behind the lineup rows, with what the filters need. */
+export type LineupGameInfo = {
+  start_date: string;
+  opponent_team_id: string | null;
+  site: 'home' | 'away' | 'neutral';
+  /** The opponent's current sRating rank. */
+  opponent_rank: number | null;
+  quad: Quad | null;
+};
+
+/** One five-man unit's time together in one game. */
+export type LineupUnit = {
+  game_id: string;
+  /** Sorted, so the same five always read the same. */
+  player_ids: string[];
+  /** 1 for stretches in garbage time (2nd half: up 25+ with 10:00 left, 20+ with 5:00, 15+ with 2:00). */
+  garbage: number;
+  seconds: number;
+  possessions: number;
+  opponent_possessions: number;
+  points: number;
+  opponent_points: number;
+};
+
+export type LineupPlayer = {
+  player_id: string;
+  first_name: string | null;
+  last_name: string | null;
+  slug: string | null;
+  rank: number | null;
+  rank_max: number | null;
+};
+
+export type getLineupsArguments = {
+  organization_id: string;
+  division_id: string;
+  team_id: string;
+  season: number;
+}
+
+export type getLineupsResults = { error: string } | {
+  team_id: string;
+  season: number;
+  /** Only the games whose lineups came out clean for this team. */
+  games: {[game_id: string]: LineupGameInfo};
+  units: LineupUnit[];
+  players: {[player_id: string]: LineupPlayer};
+  coverage: {
+    /** Games used. */
+    complete: number;
+    /** Final games played. */
+    played: number;
+  };
+};

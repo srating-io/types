@@ -94,6 +94,10 @@ export type PlayerBoxscores = {[player_boxscore_id: string]: PlayerBoxscore};
 export interface PlaybyPlay extends BasePlaybyPlay {
   basketball_play_by_play_id: string;
   team_id: string;
+  /** Final rows only: who the row is about. */
+  player_id: string | null;
+  /** Final rows only: the normalized event, ex: three_made, substitution_in, defensive_rebound. */
+  action: string | null;
   current_period: string;
   clock: string;
   description: string;
