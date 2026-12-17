@@ -21,6 +21,7 @@ export * as FantasySelection from './api/fantasy_selection.ts';
 export * as FantasySlate from './api/fantasy_slate.ts';
 export * as Favorite from './api/favorite.ts';
 export * as Game from './api/game.ts';
+export * as GameStint from './api/game_stint.ts';
 export * as LeaguePlayerStatisticRanking from './api/league_player_statistic_ranking.ts';
 export * as LeagueStatisticRanking from './api/league_statistic_ranking.ts';
 export * as MapUsage from './api/map_usage.ts';

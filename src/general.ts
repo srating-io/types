@@ -543,6 +543,8 @@ export interface PlaybyPlay {
   division_id: string;
   game_id: string;
   sport_play_by_play_id: string;
+  /** 1 for rows from the finished play-by-play page, which replace the live rows once they exist. */
+  final: number;
   deleted: number;
 }
 
