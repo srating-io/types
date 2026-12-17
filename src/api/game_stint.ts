@@ -32,25 +32,27 @@ export type SaveEvent = {
   block_player_id?: string;
 };
 
+/**
+ * One team's side of a stint: continuous game time with the same ten players on the floor, within
+ * one period and on one side of garbage time. The ids and links are assigned by saveGame.
+ */
 export type SaveStint = {
   team_id: string;
-  player_id: string;
+  /** The live feed's label: 1ST, 2ND, OT, 2OT. */
   period: string;
-  start: string;
-  stop: string;
-};
-
-export type SaveLineup = {
-  team_id: string;
-  opponent_team_id: string;
+  /** MM:SS left in the period. */
+  start_clock: string;
+  end_clock: string;
+  /** Game time since tip-off, across periods. */
+  start_seconds: number;
+  end_seconds: number;
   lineup_key: string;
-  garbage: number;
   player_id_1: string;
   player_id_2: string;
   player_id_3: string;
   player_id_4: string;
   player_id_5: string;
-  seconds: number;
+  garbage_time: number;
   possessions: number;
   opponent_possessions: number;
   points: number;
@@ -60,14 +62,13 @@ export type SaveLineup = {
 export type SaveStatus = {
   team_id: string;
   version: number;
+  complete: number;
+  score_matched: number;
   seconds_expected: number;
   seconds_five: number;
-  score_matched: number;
   inferred_players: number;
   unmatched_players: number;
   deviations: number;
-  possessions: number;
-  is_complete: number;
 };
 
 export type saveGameArguments = {
@@ -75,11 +76,10 @@ export type saveGameArguments = {
   organization_id: string;
   division_id: string;
   season: number;
-  start_date?: string | null;
   /** Left out when the game is recomputed from rows already stored. */
   events?: SaveEvent[];
+  /** Both teams' stints, or none: each one needs its mirror. */
   stints?: SaveStint[];
-  lineups?: SaveLineup[];
   statuses: SaveStatus[];
   /** basketball_player_boxscore_id -> plus/minus, only when both teams came out clean. */
   plus_minus?: {[basketball_player_boxscore_id: string]: number};
@@ -88,7 +88,6 @@ export type saveGameArguments = {
 export type saveGameResults = { error: string } | {
   events: number;
   stints: number;
-  lineups: number;
   statuses: number;
   plus_minus: number;
 };

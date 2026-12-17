@@ -377,8 +377,6 @@ export interface GamePlayer {
   stop: string | null;
   period: string;
   date_of_entry: string;
-  /** 1 when rebuilt from the finished play-by-play page, 0 for the live feed's guess. */
-  final: number;
   guid: string;
   deleted: number;
 }

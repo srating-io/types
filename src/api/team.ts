@@ -219,14 +219,17 @@ export type LineupGameInfo = {
   quad: Quad | null;
 };
 
-/** One five-man unit's time together in one game. */
-export type LineupUnit = {
+/** One continuous stretch of a game with the same ten players on the floor, from this team's side. */
+export type LineupStint = {
   game_id: string;
-  /** Sorted, so the same five always read the same. */
+  period: string;
+  /** Game time since tip-off, across periods. */
+  start_seconds: number;
+  end_seconds: number;
+  /** This team's five, sorted, so the same five always read the same. */
   player_ids: string[];
-  /** 1 for stretches in garbage time (2nd half: up 25+ with 10:00 left, 20+ with 5:00, 15+ with 2:00). */
-  garbage: number;
-  seconds: number;
+  /** 1 for garbage time: the 2nd half or overtime, up 25+ with 10:00 left, 20+ with 5:00, 15+ with 2:00. */
+  garbage_time: number;
   possessions: number;
   opponent_possessions: number;
   points: number;
@@ -254,7 +257,7 @@ export type getLineupsResults = { error: string } | {
   season: number;
   /** Only the games whose lineups came out clean for this team. */
   games: {[game_id: string]: LineupGameInfo};
-  units: LineupUnit[];
+  stints: LineupStint[];
   players: {[player_id: string]: LineupPlayer};
   coverage: {
     /** Games used. */
