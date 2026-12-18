@@ -35,10 +35,41 @@ export interface AuditGui {
   date_of_entry: string;
   last_seen: string;
   resolved: number;
+  /** The last reporting browser's user agent; a snapshot like `stack`, not part of the fingerprint. */
+  user_agent?: string | null;
+  /** Independent of `resolved`: a recurrence reopens a bug but never changes its verdict. */
+  triage: AuditGuiTriage;
+  /** Why it is noise, or the diagnosis of the bug. */
+  triage_note?: string | null;
+  /** The rule that tagged it noise, when one did. */
+  audit_gui_rule_id?: number | null;
   deleted: number;
 }
 
 export type AuditGuis = {[audit_gui_id: number]: AuditGui};
+
+export type AuditGuiTriage = 'new' | 'bug' | 'noise';
+
+export type AuditGuiRuleField = 'message' | 'name' | 'stack' | 'route' | 'source' | 'user_agent';
+
+/**
+ * A pattern that marks matching `audit_gui` rows as noise. Rules exist because `release` is in the
+ * fingerprint: a per-row verdict would not carry over to the next deploy, a rule does.
+ *
+ * `pattern` is a case-insensitive substring of `field`, never a regex -- it runs on every report.
+ */
+export interface AuditGuiRule {
+  audit_gui_rule_id: number;
+  field: AuditGuiRuleField;
+  pattern: string;
+  /** When set, the row's `source` must equal it as well. */
+  source: string | null;
+  reason: string;
+  date_of_entry: string;
+  deleted: number;
+}
+
+export type AuditGuiRules = {[audit_gui_rule_id: number]: AuditGuiRule};
 
 /**
  * One row per request to the public api. Written only when the caller presented an api key, so

@@ -12,7 +12,7 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  */
 
-import { AuditGui } from '../audit.ts';
+import { AuditGui, AuditGuiRule, AuditGuiRuleField, AuditGuiTriage } from '../audit.ts';
 
 export type listOrderBy = 'last_seen' | 'occurrences' | 'date_of_entry';
 
@@ -60,4 +60,43 @@ export type resolveArguments = {
 export type resolveResults = { error: string } | {
   audit_gui_id: number;
   resolved: number;
+}
+
+export type triageArguments = {
+  audit_gui_id: number | string;
+  triage: AuditGuiTriage;
+  triage_note?: string | null;
+}
+
+export type triageResults = { error: string } | {
+  audit_gui_id: number;
+  triage: AuditGuiTriage;
+  triage_note: string | null;
+}
+
+export type addRuleArguments = {
+  field: AuditGuiRuleField;
+  pattern: string;
+  source?: string | null;
+  reason: string;
+}
+
+/** `tagged` is how many open, untriaged rows the new rule marked as noise on the spot. */
+export type addRuleResults = { error: string } | {
+  audit_gui_rule_id: number;
+  tagged: number;
+}
+
+export type removeRuleArguments = {
+  audit_gui_rule_id: number | string;
+}
+
+/** `untagged` is how many rows the rule had tagged; they go back to `new`. */
+export type removeRuleResults = { error: string } | {
+  audit_gui_rule_id: number;
+  untagged: number;
+}
+
+export type rulesResults = { error: string } | {
+  rows: AuditGuiRule[];
 }
