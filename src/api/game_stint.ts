@@ -91,3 +91,41 @@ export type saveGameResults = { error: string } | {
   statuses: number;
   plus_minus: number;
 };
+
+/** A stored stint, with the ids and links saveGame assigned. */
+export type Stint = SaveStint & {
+  game_stint_id: string;
+  /** The same team's previous stint; null for its first. */
+  parent_game_stint_id: string | null;
+  /** The other team's row for the same stretch. */
+  opponent_game_stint_id: string;
+  game_id: string;
+};
+
+export type Status = SaveStatus & {
+  game_stint_status_id: string;
+  game_id: string;
+  date_of_entry: string;
+};
+
+export type Player = {
+  player_id: string;
+  team_id: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  slug: string | null;
+  /** From the box score, to check against the stints. */
+  minutes_played: number | null;
+};
+
+export type readGameArguments = {
+  organization_id: string;
+  game_id: string;
+};
+
+export type readGameResults = { error: string } | {
+  /** Sorted by team, then start_seconds. */
+  stints: Stint[];
+  statuses: Status[];
+  players: {[player_id: string]: Player};
+};
