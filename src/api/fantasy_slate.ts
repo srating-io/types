@@ -28,6 +28,20 @@ export type loadArguments = {
 }
 
 /**
+ * What a slate row shows beside a team: its conference, ranks and record. None of it is paid, so
+ * a free entry can still filter and sort the slate without the win probability.
+ */
+export type SlateTeamSummary = {
+  conference_id: string | null;
+  rank: number | null;
+  elo_rank: number | null;
+  ap_rank: number | null;
+  coaches_rank: number | null;
+  wins: number | null;
+  losses: number | null;
+}
+
+/**
  * Everything one slate's screen needs. The games are read from `game` by the slate's date range
  * rather than stored on it, so a postponement moves the game out on its own.
  */
@@ -64,6 +78,26 @@ export type loadResults = { error: string } | {
    * tonight's pick.
    */
   fantasy_entry_id_x_used_team_ids: {[fantasy_entry_id: string]: string[]};
+  /** Keyed by every team playing on the slate. */
+  team_id_x_team_summary: {[team_id: string]: SlateTeamSummary};
+}
+
+export type getFutureValueArguments = {
+  fantasy_slate_id: string;
+}
+
+/** A team's games left in the league's run after this slate, and how many it is the elo favorite in. */
+export type FutureValue = {
+  games: number;
+  favored: number;
+}
+
+/**
+ * Separate from `load` because a season long run reads thousands of games, and the table should
+ * not wait on a column that only informs whether to save a team.
+ */
+export type getFutureValueResults = { error: string } | {
+  team_id_x_future_value: {[team_id: string]: FutureValue};
 }
 
 export type loadGroupSlatesArguments = {
