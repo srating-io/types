@@ -63,6 +63,8 @@ export type Secrets = {[secret_id: string]: Secret};
 export interface ApiKey {
   api_key_id: number;
   key: string;
+  /** Only set on an internal key. */
+  name: string | null;
   user_id: string;
   subscription_id: string;
   usage: number;
@@ -70,6 +72,8 @@ export interface ApiKey {
   read: number;
   write: number;
   hidden_access: number;
+  /** Made from the dashboard for one of our own bots: full api access with no subscription. */
+  internal: number;
   rate_limiter: number;
   expires: string;
   last_reset: string;

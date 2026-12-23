@@ -117,6 +117,7 @@ export type apiTrafficResults = { error: string } | {
  */
 export interface DashboardApiKey {
   api_key_id: number;
+  name: string | null;
   user_id: string | null;
   username: string | null;
   subscription_id: string | null;
@@ -127,6 +128,7 @@ export interface DashboardApiKey {
   read: number;
   write: number;
   hidden_access: number;
+  internal: number;
   rate_limiter: number;
   expires: string | null;
   last_reset: string | null;
@@ -135,6 +137,29 @@ export interface DashboardApiKey {
 
 export type apiKeysResults = { error: string } | {
   rows: DashboardApiKey[];
+}
+
+export type createApiKeyArguments = {
+  name: string;
+  usage_limit: number;
+  /** Allow bulk `read` calls. */
+  read?: number;
+  /** `Y-m-d`, the last day the key works. */
+  expires?: string | null;
+}
+
+export type createApiKeyResults = { error: string } | {
+  /** The credential. This is the only response that ever carries it. */
+  key: string;
+  row: DashboardApiKey;
+}
+
+export type revokeApiKeyArguments = {
+  api_key_id: number;
+}
+
+export type revokeApiKeyResults = { error: string } | {
+  api_key_id: number;
 }
 
 
