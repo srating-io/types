@@ -119,6 +119,16 @@ export interface FantasyGroup {
   notified_finished: number,
   draft_time_per_user_in_seconds: number | null,
   draft_order_seed: string | null,
+  /** draft leagues only: whether a team may drop a player for one nobody has */
+  swaps: number,
+  /** swaps a team gets all season, null for no limit */
+  swaps_per_entry: number | null,
+  /** swaps a team gets per week, which resets monday eastern, null for no limit */
+  swaps_per_week: number | null,
+  /** null when swaps stay open until end_date */
+  swap_deadline: string | null,
+  /** days a swapped in player has to be kept before he can be dropped */
+  swap_hold_days: number,
   // slate driven modes. Generic rather than survivor named, because the modes after it want the
   // same knobs -- only survivor_revivals is specific to one game.
   fantasy_slate_type_terminology_id: string | null,
@@ -186,6 +196,8 @@ export interface FantasyEntryPlayer {
   acquired_datetime: string | null;
   /** null while still rostered; a game counts for this row only if it tips off before this */
   released_datetime: string | null;
+  /** the row a swap released to make room for this one, null for a drafted player */
+  replaced_fantasy_entry_player_id: string | null;
   date_of_entry: string;
   guid: string;
   deleted: number;

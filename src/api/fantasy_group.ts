@@ -39,7 +39,8 @@ export type createGroupResults = { error: string } | FantasyGroup;
 /**
  * What an owner may change after the fact. Deliberately narrow: the sport, season, league type,
  * draft style, entry fee and payout rule are what people join and pay on, so they are fixed.
- * Omitting a key leaves it alone.
+ * Omitting a key leaves it alone. Once the league locks, only a call holding nothing but the swap
+ * settings is accepted, and that stays open until the league finishes.
  */
 export type updateGroupArguments = {
   fantasy_group_id: string;
@@ -53,6 +54,11 @@ export type updateGroupArguments = {
   entries_per_user?: number;
   open_invites?: number;
   private?: number;
+  swaps?: number;
+  swaps_per_entry?: number | null;
+  swaps_per_week?: number | null;
+  swap_deadline?: string | null;
+  swap_hold_days?: number;
 }
 
 export type updateGroupResults = { error: string } | FantasyGroup;
