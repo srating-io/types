@@ -71,14 +71,13 @@ export interface RevenueSubscription {
   expires: string | null;
 }
 
+/** Paid plans only: trials are left out of every field. */
 export type revenueResults = { error: string } | {
   pricing: Pricings;
   type_x_active: {[type: string]: number};
   pricing_id_x_active: {[pricing_id: string]: number};
   /** Active subscriptions whose `expires` falls inside the next 30 days. */
   renewals: RevenueSubscription[];
-  /** Active subscriptions on a `trial` plan. */
-  trials: RevenueSubscription[];
   /** Subscriptions created per day over the trailing window, as `Y-m-d` keys. */
   date_x_created: {[date: string]: number};
   unhandled_payment_routers: number;
@@ -129,6 +128,8 @@ export interface DashboardApiKey {
   write: number;
   hidden_access: number;
   internal: number;
+  /** 1 when the subscription behind the key is deleted or expired. */
+  lapsed: number;
   rate_limiter: number;
   expires: string | null;
   last_reset: string | null;
