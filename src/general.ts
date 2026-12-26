@@ -320,25 +320,19 @@ export interface PlayerTeamSeason {
 export type PlayerTeamSeasons = {[player_team_season_id: string]: PlayerTeamSeason};
 
 /**
- * One spell of a player on a pre-game injury report. A status change starts a new row, and `current`
- * marks the live report. `game_id` is the game the report filed it for, null for a source that does
- * not say.
+ * A player on the NBA's official injury report for one game: the latest status, and once the game
+ * starts, the one it tipped off with.
  */
 export interface PlayerInjury {
   player_injury_id: string;
   organization_id: string;
   division_id: string;
   season: number;
+  game_id: string;
   team_id: string;
   player_id: string;
-  game_id: string | null;
   status: string;
-  detail: string | null;
-  return_date: string | null;
-  reported_at: string | null;
-  source: string;
-  external_id: string | null;
-  current: number;
+  reason: string | null;
   date_of_entry: string;
   updated_at: string;
   deleted: number;
