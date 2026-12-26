@@ -354,6 +354,27 @@ export interface PlayerTeamSeason {
 
 export type PlayerTeamSeasons = {[player_team_season_id: string]: PlayerTeamSeason};
 
+/**
+ * A player on the NBA's official injury report for one game: the latest status, and once the game
+ * starts, the one it tipped off with.
+ */
+export interface PlayerInjury {
+  player_injury_id: string;
+  organization_id: string;
+  division_id: string;
+  season: number;
+  game_id: string;
+  team_id: string;
+  player_id: string;
+  status: string;
+  reason: string | null;
+  date_of_entry: string;
+  updated_at: string;
+  deleted: number;
+}
+
+export type PlayerInjuries = {[player_injury_id: string]: PlayerInjury};
+
 export interface GamePulse {
   game_pulse_id: string;
   game_id: string;
