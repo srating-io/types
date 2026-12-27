@@ -208,6 +208,8 @@ export interface StatisticRanking extends BaseStatisticRanking {
   opponent_defensive_rating: number;
   opponent_efficiency_rating: number;
   elo_sos: number;
+  /** Wins above bubble. College only, and null for a day ranked before it was added. */
+  wab: number | null;
   weighted_height_average: number;
   elite_length_z_score: number;
   height_consistency: number;
@@ -284,6 +286,7 @@ export interface StatisticRanking extends BaseStatisticRanking {
   opponent_defensive_rating_rank: number;
   opponent_efficiency_rating_rank: number;
   elo_sos_rank: number;
+  wab_rank: number | null;
   weighted_height_average_rank: number;
   elite_length_z_score_rank: number;
   height_consistency_rank: number;
