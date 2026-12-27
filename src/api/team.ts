@@ -13,6 +13,7 @@
  */
 
 import { getGamesResults, TeamTravel } from "./game.ts";
+import { Counts } from "./game_stint.ts";
 import {
   Locations,
   Team,
@@ -234,6 +235,9 @@ export type LineupStint = {
   opponent_possessions: number;
   points: number;
   opponent_points: number;
+  /** All 0 until the game is rebuilt at lineups.py version 4, so divide with care. */
+  counts: Counts;
+  opponent_counts: Counts;
 };
 
 export type LineupPlayer = {

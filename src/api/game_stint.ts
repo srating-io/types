@@ -32,11 +32,24 @@ export type SaveEvent = {
   block_player_id?: string;
 };
 
+/** What one team did during a stint, named like the box score. The other team's are on the mirror row. */
+export type Counts = {
+  field_goal: number;
+  field_goal_attempts: number;
+  three_point_field_goal: number;
+  three_point_field_goal_attempts: number;
+  free_throw_attempts: number;
+  offensive_rebounds: number;
+  defensive_rebounds: number;
+  turnovers: number;
+  assists: number;
+};
+
 /**
  * One team's side of a stint: continuous game time with the same ten players on the floor, within
  * one period and on one side of garbage time. The ids and links are assigned by saveGame.
  */
-export type SaveStint = {
+export type SaveStint = Counts & {
   team_id: string;
   /** The live feed's label: 1ST, 2ND, OT, 2OT. */
   period: string;
