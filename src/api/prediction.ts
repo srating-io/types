@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  */
 
+import { Predictions } from '../general.ts';
+
 export type compareArguments = {
   organization_id: string;
   division_id: string;
@@ -30,3 +32,9 @@ export interface PredictionRunResult {
 }
 
 export type compareResults = { error: string } | {} | PredictionRunResult;
+
+export type getLivePredictionsArguments = {
+  game_id: string;
+}
+
+export type getLivePredictionsResults = { error: string } | Predictions;

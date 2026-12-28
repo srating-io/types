@@ -63,7 +63,10 @@ export type getScoresResults = {
     clock: string;
     current_period: string;
     status: string;
+    /** The pre-game prediction, which does not change once the game starts. */
     prediction?: Prediction;
+    /** The prediction as of the current score and clock, only while the game is in progress. */
+    prediction_live?: Prediction;
     odds: {
       pre: null | Odds;
       live: null | Odds;

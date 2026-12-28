@@ -379,6 +379,8 @@ export interface GamePulse {
   game_pulse_id: string;
   game_id: string;
   odds_id: string;
+  /** The live prediction as of this reading. Null on readings saved before live predictions. */
+  prediction_id: string | null;
   away_score: number;
   home_score: number;
   current_period: string;
