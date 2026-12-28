@@ -210,6 +210,40 @@ export type getResumeResults = { error: string } | {
   number_of_teams: number;
 };
 
+/** What the schedule planner needs to know about a possible opponent. */
+export type PlannerTeam = {
+  name: string;
+  slug: string | null;
+  conference_id: string | null;
+  /** Current sRating rank, standing in for next season's. */
+  rank: number;
+  /** Home venue, null when it is unknown. */
+  lat: number | null;
+  long: number | null;
+  /** Days already taken by an announced game in the planned season, YYYY-MM-DD. */
+  dates: string[];
+};
+
+export type getPlannerArguments = {
+  organization_id: string;
+  division_id: string;
+  team_id: string;
+  /** The current season; the plan is for the one after it. */
+  season: number;
+}
+
+export type getPlannerResults = { error: string } | {
+  planned_season: number;
+  /** Every ranked team in the division, this one included. */
+  teams: {[team_id: string]: PlannerTeam};
+  /** The highest opponent rank still in Q1, Q2 and Q3, by site. */
+  quad_cutoffs: {[site in ResumeGame['site']]: [number, number, number]};
+  /** This season's non-conference games by quadrant, scheduled ones included. */
+  current: {[quad in Quad]: number};
+  /** More days than this between games and the team went home in between. */
+  days_to_go_home: number;
+};
+
 /** A game behind the lineup rows, with what the filters need. */
 export type LineupGameInfo = {
   start_date: string;
