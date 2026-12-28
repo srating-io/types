@@ -247,6 +247,8 @@ export type LineupPlayer = {
   slug: string | null;
   rank: number | null;
   rank_max: number | null;
+  /** Season impact in points per 100 possessions against the team's average, see PlayerImpact. Null until fit. */
+  impact: number | null;
 };
 
 export type getLineupsArguments = {

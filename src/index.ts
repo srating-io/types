@@ -29,6 +29,7 @@ export * as MapUsage from './api/map_usage.ts';
 export * as Notification from './api/notification.ts';
 export * as Player from './api/player.ts';
 export * as PlayerBoxscore from './api/player_boxscore.ts';
+export * as PlayerImpact from './api/player_impact.ts';
 export * as PlayerStatisticRanking from './api/player_statistic_ranking.ts';
 export * as PlayByPlay from './api/play_by_play.ts';
 export * as Prediction from './api/prediction.ts';
